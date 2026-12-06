@@ -1,0 +1,2 @@
+{"name":"ieltsbek","version":"2.0.0","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"},
+"devDependencies":{"@capacitor/core":"^6.1.2","@capacitor/cli":"^6.1.2","@capacitor/android":"^6.1.2","@capacitor-community/speech-recognition":"^6.0.1"}}

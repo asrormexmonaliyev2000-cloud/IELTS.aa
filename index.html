@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1a"><title>IELTSBek</title>
+<script src="config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b0a1a;--g1:#7c5cff;--g2:#ff5c9a;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--ink:#f3f1ff;--mut:#a9a5c7;--ok:#34d399;--bad:#ff5a6e;--warn:#fbbf24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 500px at 85% -10%,#3b1d8f66,transparent),radial-gradient(700px 500px at -10% 110%,#ff5c9a30,transparent),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.scr{position:absolute;inset:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);display:none;flex-direction:column}
+.scr.on{display:flex}
+.sv{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#home{overflow-y:auto;padding:22px 18px 30px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.2px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center}
+.hero{margin:20px 0;padding:20px;border-radius:28px;background:linear-gradient(135deg,#5a38f0bb,#d02f7f99);border:1px solid var(--line);display:flex;gap:16px;align-items:center;box-shadow:0 20px 50px -20px #7c5cff99}
+.hero .face{width:96px;height:96px;flex:none;border-radius:50%;background:#1a1440;border:3px solid #ffffff55;overflow:hidden}
+.hero h1{margin:0 0 4px;font-size:23px;line-height:1.15}.hero p{margin:0;color:#ece8ff;font-size:13.5px}
+.lbl{color:var(--mut);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin:6px 2px 10px}
+.card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:15px;margin-bottom:12px;border-radius:22px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:inherit;backdrop-filter:blur(10px);transition:.15s}
+.card:active{transform:scale(.97)}
+.card .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}
+.card b{display:block;font-size:16px}.card span{color:var(--mut);font-size:13px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(10,9,26,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.ib{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;flex:none}
+.ring{width:48px;height:48px;border-radius:50%;padding:3px;background:conic-gradient(var(--rc,#34d399) calc(var(--p,0)*1%),rgba(255,255,255,.14) 0);flex:none;transition:background .4s}
+.ring .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1a1440}
+.ring.mad{animation:sh .4s 2}@keyframes sh{25%{transform:translateX(-4px) rotate(-8deg)}75%{transform:translateX(4px) rotate(8deg)}}
+.tt b{display:block;font-size:16px;line-height:1.2}.tt span{font-size:12.5px;color:var(--mut)}
+#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:11px 14px;border-radius:20px;white-space:pre-wrap;word-wrap:break-word;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.b{background:var(--glass);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px;backdrop-filter:blur(8px)}
+.u{background:linear-gradient(135deg,var(--g1),#a24bff);align-self:flex-end;border-bottom-right-radius:6px}
+.b.mad{background:rgba(255,90,110,.14);border-color:#ff5a6e88}
+.sys{align-self:center;background:none;border:0;color:var(--mut);font-size:12.5px;text-align:center;letter-spacing:.4px}
+.cue{align-self:stretch;max-width:100%;background:linear-gradient(135deg,#7c5cff22,#ff5c9a18);border:1px dashed #9d85ff}
+.pics{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pic{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px;font-size:13px}
+.pic .ph{height:70px;border-radius:12px;background:linear-gradient(135deg,#7c5cff55,#ff5c9a44);display:grid;place-items:center;margin-bottom:8px}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:6px;color:#fff}
+.fix{margin-top:8px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.07);font-size:14px}
+.fix s{color:var(--bad)}.fix u{color:var(--ok);text-decoration:none;font-weight:700}
+.pick{align-self:stretch;display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1px solid #9d85ff;background:#7c5cff22;color:var(--ink);border-radius:99px;padding:8px 15px;font:inherit}
+.dots{align-self:flex-start;color:var(--mut);font-size:13px}
+.res{align-self:stretch;border-radius:24px;padding:18px;background:linear-gradient(160deg,#7c5cff44,#ff5c9a22);border:1px solid var(--line)}
+.big{font-size:54px;font-weight:800;line-height:1;background:linear-gradient(90deg,#b9a6ff,#ff8cc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.grid div{background:rgba(255,255,255,.08);border-radius:14px;padding:9px 11px;font-size:13px;color:var(--mut)}.grid b{display:block;font-size:22px;color:var(--ink)}
+.comp{padding:8px 12px 12px;display:flex;gap:8px;align-items:flex-end}
+.box{flex:1;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:3px 14px}
+textarea{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;resize:none;padding:10px 0;max-height:110px;display:block}
+.rb{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));flex:none}
+#mic{background:var(--glass);border:1px solid var(--line)}#mic.rec{background:var(--bad);animation:pl 1s infinite}@keyframes pl{50%{opacity:.55}}
+</style></head><body>
+
+<div id="home" class="scr on">
+  <div class="logo"><i id="lg"></i>IELTSBek</div>
+  <div class="hero"><div class="face" id="hf"></div><div><h1>Salom! Men IELTSBek</h1><p>Xatoingni topaman, to‘g‘rilayman, qanday gapirishni o‘rgataman. 3 tadan ko‘p xato — jahlim chiqadi!</p></div></div>
+  <div class="lbl">Rejimni tanla</div>
+  <button class="card" data-m="practice"><div class="ic" style="background:linear-gradient(135deg,#7c5cff,#a24bff)" data-i="chat"></div><div><b>Speaking mashq</b><span>Xatolarni tuzatish + qanday aytish kerakligi</span></div></button>
+  <button class="card" data-m="cefr"><div class="ic" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)" data-i="card"></div><div><b>CEFR Mock</b><span>Part 1.1 · 1.2 · 2 · 3 — daraja va ball</span></div></button>
+  <button class="card" data-m="ielts"><div class="ic" style="background:linear-gradient(135deg,#ff5c9a,#f59e0b)" data-i="cup"></div><div><b>IELTS Mock</b><span>Part 1 · 2 · 3 — Band score</span></div></button>
+</div>
+
+<div id="sess" class="scr">
+  <div class="top"><button class="ib" id="back"></button><div class="ring" id="ring"><div class="face" id="face"></div></div><div class="tt"><b id="ttl">IELTSBek</b><span id="mood"></span></div></div>
+  <div id="chat"></div>
+  <div class="comp"><button class="rb" id="mic"></button><div class="box"><textarea id="inp" rows="1" placeholder="Inglizcha javob yozing yoki gapiring…"></textarea></div><button class="rb" id="go"></button></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const IC={mic:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/>',send:'<path d="M4 12l16-8-6 16-3-7-7-1z"/>',back:'<path d="M15 5l-7 7 7 7"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',card:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
+const ic=n=>`<svg class="sv" viewBox="0 0 24 24">${IC[n]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
+$('lg').innerHTML=ic('star');$('back').innerHTML=ic('back');$('mic').innerHTML=ic('mic');$('go').innerHTML=ic('send');
+
+function face(l){
+  const skin=['#ffd9b8','#ffd0ae','#ffb59a','#ff9a8a'][l];
+  const brow=['M32 40 L47 38 M53 38 L68 40','M32 40 L47 40 M53 40 L68 40','M32 36 L47 42 M53 42 L68 36','M30 34 L47 43 M53 43 L70 34'][l];
+  const mouth=['M40 67 Q50 75 60 67','M42 69 L58 69','M41 71 Q50 63 59 71','M39 73 Q50 60 61 73'][l];
+  return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1a1440"/><path d="M14 100 Q16 78 50 76 Q84 78 86 100Z" fill="#3b2a8f"/><path d="M44 74h12v8H44z" fill="${skin}"/><circle cx="50" cy="52" r="27" fill="${skin}"/><path d="M23 50 Q20 17 50 17 Q80 17 77 50 Q66 35 50 37 Q34 35 23 50Z" fill="#2b1d4a"/><g fill="none" stroke="#2b1d4a" stroke-width="2.4"><circle cx="40" cy="52" r="8"/><circle cx="60" cy="52" r="8"/><path d="M48 52h4"/></g><circle cx="40" cy="52" r="3" fill="#2b1d4a"/><circle cx="60" cy="52" r="3" fill="#2b1d4a"/><path d="${brow}" stroke="#2b1d4a" stroke-width="${l>1?3.4:2.6}" stroke-linecap="round"/><path d="${mouth}" fill="none" stroke="#7a2740" stroke-width="2.8" stroke-linecap="round"/>${l>1?'<circle cx="31" cy="63" r="5" fill="#ff4d6d" opacity=".35"/><circle cx="69" cy="63" r="5" fill="#ff4d6d" opacity=".35"/>':''}</svg>`;
+}
+$('hf').innerHTML=face(0);
+
+const API=(window.API_BASE||'')+'/api/ai';
+const chat=$('chat'),inp=$('inp');
+let mode='practice',busy=false,anger=0,M=null,P={q:'',level:'B1'},prepT=null,sampleRec=null;
+const TOPICS=['Hometown','Studies / Work','Food','Travel','Technology','Family','Free time','Health','Music','Social media'];
+const TITLES={practice:'Speaking mashq',cefr:'CEFR Mock',ielts:'IELTS Mock'};
+
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function div(c,t){const d=document.createElement('div');if(c)d.className=c;if(t!=null)d.textContent=t;return d}
+function say(t,c){const d=div('m '+c,t);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function dots(){const d=div('dots','IELTSBek o‘ylayapti…');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';speechSynthesis.speak(u)}catch(e){}}
+function setMood(){const l=anger<20?0:anger<50?1:anger<80?2:3;
+  $('face').innerHTML=face(l);const r=$('ring');r.style.setProperty('--p',Math.max(anger,6));r.style.setProperty('--rc',['#34d399','#fbbf24','#fb7185','#ff3355'][l]);
+  $('mood').textContent=['Xotirjam, yaxshi ustoz','Sabrim tugayapti…','Jahlim chiqdi!','JAHLIM CHIQDI! Diqqat qil!'][l]}
+function madAnim(){const r=$('ring');r.classList.remove('mad');void r.offsetWidth;r.classList.add('mad')}
+function pick(list,cb){const p=div('pick');list.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{p.remove();cb(v)};p.appendChild(b)});chat.appendChild(p);chat.scrollTop=chat.scrollHeight}
+function reset(m){mode=m;chat.innerHTML='';anger=0;M=null;P.q='';busy=false;clearInterval(prepT);$('ttl').textContent=TITLES[m];setMood();go('sess')}
+async function ask(prompt){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  if(!r.ok)throw new Error('AI '+r.status);return await r.json();
+}
+const PERSONA=`Sen "IELTSBek" — tajribali, qattiqqo'l, jahldor o'zbek speaking ustozisan. Izohlarni o'zbek tilida yoz (inglizcha misollar bilan). Haqorat qilma — faqat qattiqqo'l ustoz kabi tanbeh ber. Faqat JSON qaytar, boshqa matn yo'q.`;
+
+/* ---------- Mashq ---------- */
+function startPractice(){reset('practice');
+  say('Assalomu alaykum! Bir javobda 3 tadan ko‘p xato qilsang — jahlim chiqadi! 😤 Avval darajangni tanla:','b');
+  pick(['A2','B1','B2','C1'],v=>{P.level=v;say(v,'u');say('Endi mavzu tanla:','b');pick(TOPICS,t=>{say(t,'u');P.topic=t;newQ()})})}
+async function newQ(){busy=true;const d=dots();
+  try{const r=await ask(`${PERSONA}\nTalaba darajasi: ${P.level}. "${P.topic}" mavzusida shu darajaga mos bitta speaking savol ber (CEFR/IELTS uslubida). Oldingi savol: "${P.q}". Format: {"q":"inglizcha savol"}`);
+    P.q=r.q;d.remove();say(r.q,'b');speak(r.q)}catch(e){d.remove();say('Xatolik: internetni tekshirib qayta urin.','b')}
+  busy=false}
+async function practiceAnswer(txt){busy=true;const d=dots();
+  try{
+    const r=await ask(`${PERSONA}\nDaraja: ${P.level}. Savol: "${P.q}"\nTalaba javobi: "${txt}"\nGrammatika, so'z tanlash, tabiiylik xatolarini top. Format:
+{"count":son,"mistakes":[{"w":"xato ibora","r":"to'g'ri variant","why":"qisqa o'zbekcha sabab"}],"comment":"2-3 gap o'zbekcha: nimani yaxshi/yomon qildi va QANDAY gapirish kerak. count>3 bo'lsa jahl bilan tanbeh, 0-1 bo'lsa maqta","better":"javobning shu darajaga mos, yaxshilangan inglizcha varianti","phrases":["3 ta foydali ibora — o'zbekcha ma'nosi"],"next":"keyingi savol (inglizcha, shu mavzuda)"}`);
+    d.remove();const n=r.count||0,mad=n>3;
+    anger=mad?Math.min(100,anger+30):n<=1?Math.max(0,anger-25):Math.max(0,anger-5);setMood();if(mad)madAnim();
+    const el=say('','b'+(mad?' mad':''));
+    const chip=div('chip',n+' ta xato');chip.style.background=mad?'#e11d48':n?'#d97706':'#059669';el.append(chip,document.createElement('br'),r.comment||'');
+    (r.mistakes||[]).forEach(m=>{const f=div('fix');const s=document.createElement('s');s.textContent=m.w;const u=document.createElement('u');u.textContent=m.r;f.append(s,' → ',u,document.createElement('br'),m.why||'');el.appendChild(f)});
+    if(r.better)el.appendChild(div('fix','Yaxshiroq variant:\n'+r.better));
+    if(r.phrases&&r.phrases.length)el.appendChild(div('fix','Foydali iboralar:\n• '+r.phrases.join('\n• ')));
+    chat.scrollTop=chat.scrollHeight;if(r.next){P.q=r.next;say(r.next,'b');speak(r.next)}
+  }catch(e){d.remove();say('Xatolik bo‘ldi, javobni qayta yubor.','b')}
+  busy=false}
+
+/* ---------- Mock (IELTS / CEFR) ---------- */
+async function startMock(kind){reset(kind);busy=true;
+  say(kind==='cefr'?'CEFR speaking mock. Imtihon davomida xatolarni to‘g‘rilamayman — oxirida daraja va ball beraman.':'IELTS Speaking mock. Imtihon davomida xatolarni to‘g‘rilamayman — oxirida band beraman.','b sys');const d=dots();
+  try{
+    let st=[];
+    if(kind==='ielts'){
+      const r=await ask(`${PERSONA}\nIELTS Speaking mock savollari. Format: {"p1":["4 savol, 2 mavzu"],"cue":{"topic":"Describe ...","points":["You should say:","...","...","and explain ..."]},"p3":["4 ta mavhum discussion savoli, cue mavzusiga bog'liq"]}`);
+      st=[{k:'say',t:'PART 1'},...r.p1.map(q=>({k:'q',part:1,q})),{k:'say',t:'PART 2 — 1 daqiqa tayyorlan, so‘ng 1–2 daqiqa gapir'},{k:'cue',part:2,q:r.cue.topic,points:r.cue.points,prep:60},{k:'say',t:'PART 3'},...r.p3.map(q=>({k:'q',part:3,q}))];
+    }else{
+      const r=await ask(`${PERSONA}\nO'zbekiston milliy CEFR (multilevel) speaking imtihoni formatida to'liq savollar to'plami tuz (B1-C1 qamrovi). Format: {"p11":["3 ta shaxsiy savol"],"p12":{"a":"1-rasm tavsifi (inglizcha, 1-2 gap)","b":"2-rasm tavsifi","qs":["3 ta rasmlarni solishtirish savoli"]},"p2":{"topic":"long turn mavzusi","points":["3-4 ta reja punkti"]},"p3":{"statement":"munozarali fikr (agree/disagree)"}}`);
+      st=[{k:'say',t:'PART 1.1 — shaxsiy savollar'},...r.p11.map(q=>({k:'q',part:'1.1',q})),{k:'say',t:'PART 1.2 — ikki rasmni solishtir'},{k:'pic',a:r.p12.a,b:r.p12.b},...r.p12.qs.map(q=>({k:'q',part:'1.2',q})),{k:'say',t:'PART 2 — 1 daqiqa tayyorlan, so‘ng ~2 daqiqa gapir'},{k:'cue',part:2,q:r.p2.topic,points:r.p2.points,prep:60},{k:'say',t:'PART 3 — fikrni himoya qil / qarshi chiq (1 daqiqa tayyorgarlik)'},{k:'cue',part:3,q:r.p3.statement,points:['Argue FOR and AGAINST this statement.','Give reasons and examples.'],prep:60}];
+    }
+    d.remove();M={steps:st,log:[],cur:null,kind};busy=false;mockNext();
+  }catch(e){d.remove();busy=false;say('Mock tayyorlanmadi. Orqaga qaytib qayta urin.','b')}}
+function mockNext(){
+  while(M.steps.length){const s=M.steps.shift();
+    if(s.k==='say'){say(s.t,'b sys');continue}
+    if(s.k==='pic'){const w=div('pics');[['A',s.a],['B',s.b]].forEach(([l,t])=>{const p=div('pic');const ph=div('ph');ph.innerHTML=ic('img');p.append(ph,div('',`Picture ${l}: ${t}`));w.appendChild(p)});chat.appendChild(w);continue}
+    M.cur={q:s.q,part:s.part};
+    if(s.k==='cue'){say(s.q+'\n\n'+(s.points||[]).join('\n'),'b cue');speak(s.q);if(s.prep)prep(s.prep)}else{say(s.q,'b');speak(s.q)}
+    chat.scrollTop=chat.scrollHeight;return}
+  finishMock()}
+function prep(n){const d=say('Tayyorlanish: '+n+' s','b sys');clearInterval(prepT);prepT=setInterval(()=>{n--;d.textContent=n>0?'Tayyorlanish: '+n+' s':'Vaqt tugadi — gapir!';if(n<=0)clearInterval(prepT)},1000)}
+function res(label,big,grid,r,note){const el=div('res');el.appendChild(div('',label));el.appendChild(div('big',big));
+  const g=div('grid');grid.forEach(([k,v])=>{const c=div('',k);c.appendChild(document.createElement('b')).textContent=v;g.appendChild(c)});el.appendChild(g);
+  el.appendChild(div('',r.verdict||''));
+  [['Kuchli tomonlar',r.strengths],['Zaif tomonlar',r.weaknesses],['Maslahatlar',r.tips]].forEach(([t,a])=>{const x=div('fix');x.textContent=t+':\n• '+(a||[]).join('\n• ');el.appendChild(x)});
+  const n=div('',note);n.style.cssText='font-size:12px;color:var(--mut);margin-top:10px';el.appendChild(n);chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
+async function finishMock(){busy=true;M.cur=null;say('Test tugadi. Natijani hisoblayapman…','b sys');const d=dots();
+  const tr=M.log.map(x=>`[Part ${x.part}] Q: ${x.q}\nA: ${x.a}`).join('\n\n');
+  try{
+    if(M.kind==='ielts'){
+      const r=await ask(`${PERSONA}\nIELTS Speaking mock transkripti. 4 mezon bo'yicha (0.5 qadam, 9 ballik) halol va qattiq baho ber: Fluency&Coherence, Lexical, Grammar, Pronunciation (matndan taxminiy).\n${tr}\nFormat: {"fc":n,"lr":n,"gra":n,"pr":n,"overall":n,"strengths":["..."],"weaknesses":["..."],"tips":["3-4 aniq maslahat o'zbekcha"],"verdict":"2-3 gap ustoz izohi"}`);
+      d.remove();res('Overall Band',r.overall,[['Fluency',r.fc],['Lexical',r.lr],['Grammar',r.gra],['Pronun.*',r.pr]],r,'*Talaffuz faqat matndan taxminiy baholandi. Bu rasmiy natija emas.');anger=r.overall>=6.5?0:r.overall>=5.5?30:70;
+    }else{
+      const r=await ask(`${PERSONA}\nO'zbekiston milliy CEFR speaking formatida (Part 1.1, 1.2, 2, 3) quyidagi transkriptni baholang. Daraja A2/B1/B2/C1 va 75 ballik taxminiy ball. Halol va qattiq bo'l.\n${tr}\nFormat: {"level":"B1","score":n,"task":n,"acc":n,"flu":n,"coh":n,"strengths":["..."],"weaknesses":["..."],"tips":["3-4 aniq maslahat o'zbekcha"],"verdict":"2-3 gap ustoz izohi"} (task/acc/flu/coh 0-10)`);
+      d.remove();res('Daraja: '+r.level,r.score+'/75',[['Task',r.task+'/10'],['Accuracy',r.acc+'/10'],['Fluency',r.flu+'/10'],['Coherence',r.coh+'/10']],r,'Taxminiy baho (matn asosida). Rasmiy imtihon natijasi emas.');anger=r.score>=51?0:r.score>=38?30:70;
+    }
+    setMood();
+  }catch(e){d.remove();say('Baholashda xatolik. Orqaga qaytib qayta urin.','b')}
+  busy=false}
+
+/* ---------- Kirish ---------- */
+async function send(){const t=inp.value.trim();if(!t||busy)return;
+  if(mode!=='practice'&&(!M||!M.cur))return;if(mode==='practice'&&!P.q)return;
+  inp.value='';inp.style.height='auto';say(t,'u');
+  if(mode==='practice')return practiceAnswer(t);
+  M.log.push({...M.cur,a:t});M.cur=null;clearInterval(prepT);busy=true;setTimeout(()=>{busy=false;mockNext()},500)}
+$('go').onclick=send;
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&innerWidth>700){e.preventDefault();send()}});
+inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,110)+'px'});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{c.dataset.m==='practice'?startPractice():startMock(c.dataset.m)});
+$('back').onclick=()=>{clearInterval(prepT);try{speechSynthesis.cancel()}catch(e){}go('home')};
+
+/* mikrofon: Android ilovada native, brauzerda Web Speech */
+(()=>{const mic=$('mic');
+  const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins.SpeechRecognition;
+  if(nat){const S=Capacitor.Plugins.SpeechRecognition;let on=false,base='';
+    S.addListener('partialResults',e=>{if(e.matches&&e.matches[0])inp.value=(base?base+' ':'')+e.matches[0]});
+    mic.onclick=async()=>{if(on){await S.stop();on=false;mic.classList.remove('rec');return}
+      try{const p=await S.requestPermissions();if(p.speechRecognition!=='granted')return;base=inp.value.trim();on=true;mic.classList.add('rec');
+        await S.start({language:'en-US',partialResults:true,popup:false});}catch(e){}on=false;mic.classList.remove('rec')};return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){mic.style.display='none';return}
+  let rec=null;mic.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-GB';rec.continuous=true;
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)inp.value+=(inp.value?' ':'')+e.results[i][0].transcript};
+    rec.onend=()=>{rec=null;mic.classList.remove('rec')};rec.start();mic.classList.add('rec')}})();
+</script></body></html>
